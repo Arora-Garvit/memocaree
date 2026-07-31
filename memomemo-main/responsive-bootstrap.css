@@ -1,0 +1,262 @@
+@import url("https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css");
+
+/*
+ * Mobile companion layer
+ * Bootstrap supplies the responsive grid, reboot, utilities and accessible controls.
+ * These rules are intentionally loaded after each page's own styles, so legacy page
+ * layouts keep their visual design while becoming safe to use on small screens.
+ */
+:root { --mobile-gutter: clamp(.75rem, 4vw, 1.5rem); }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+img, svg, video, canvas { max-width: 100%; height: auto; }
+button, input, select, textarea { max-width: 100%; }
+input, select, textarea { font-size: max(16px, 1em); }
+button, a, input, select, textarea, summary { touch-action: manipulation; }
+
+/* Works with Bootstrap's responsive grid if it is used on future pages. */
+.container, .container-fluid { padding-inline: var(--mobile-gutter); }
+.table-responsive { -webkit-overflow-scrolling: touch; }
+
+@media (max-width: 767.98px) {
+  body { padding-bottom: env(safe-area-inset-bottom); }
+
+  .header, .mc-head { padding-inline: var(--mobile-gutter) !important; }
+  .container, .main-content, .content, .mc-main {
+    width: min(100%, 100% - 1rem) !important;
+    margin-inline: auto;
+  }
+
+  /* Convert the desktop grids used by care, family, medicine and game pages. */
+  .features-grid, .games-grid, .family-grid, .action-grid, .control-cards,
+  .medicines-list, .routine-list, .contact-grid, .players-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .form-row, .details-content, .contact-actions, .modal-actions,
+  .scanner-controls, .control-section, .route-info {
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .form-row > *, .details-content > *, .contact-actions > *, .modal-actions > *,
+  .scanner-controls > *, .control-section > * { width: 100% !important; }
+
+  /* Desktop overlays and cards must fit a narrow viewport and scroll internally. */
+  .modal, .modal-overlay, .add-routine-modal, .safety-overlay, .game-overlay,
+  .mc-modal, .alarm-overlay {
+    padding: .75rem !important;
+    align-items: end !important;
+  }
+  .modal-content, .modal-box, .mc-modal .mc-card, .alarm-dialog,
+  .game-overlay-content, .sosInner {
+    width: min(100%, 34rem) !important;
+    max-height: calc(100svh - 1.5rem) !important;
+    overflow: auto !important;
+    margin-inline: auto;
+  }
+
+  .map-container, #map { min-height: 280px !important; height: 45svh !important; }
+  .medicine-details-card, .card { width: 100% !important; }
+  .row { gap: .75rem; flex-wrap: wrap; }
+
+  /* Games remain legible and can scroll in their own area instead of the page. */
+  .game-container, .puzzle-wrapper, .wordsearch-grid, .memory-board,
+  .bingo-board, .grid-container, .pieces-area {
+    max-width: 100%;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bottom-nav, .mc-nav {
+    padding-bottom: calc(.45rem + env(safe-area-inset-bottom)) !important;
+    overflow-x: auto;
+    justify-content: flex-start !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .bottom-nav .nav-item, .mc-nav a { flex: 0 0 auto !important; min-width: 3.7rem; }
+
+  .emergency-btn { bottom: calc(5.8rem + env(safe-area-inset-bottom)) !important; }
+}
+
+@media (max-width: 430px) {
+  .features-grid, .games-grid { grid-template-columns: 1fr !important; }
+  .mc-actions { align-items: stretch; }
+  .mc-actions > .mc-btn, .mc-actions > button { flex: 1 1 auto; }
+  .calendar-grid { min-width: 20rem; }
+  .calendar-page-main .calendar-grid { min-width: 0; }
+}
+
+/* Phone-first layouts for the application screens that have their own desktop CSS. */
+@media (max-width: 767.98px) {
+  body { min-width: 0; }
+  h1 { overflow-wrap: anywhere; }
+
+  /* Keep the six-item navigation on screen rather than creating a page-wide scroll. */
+  .bottom-nav, .mc-nav { gap: .1rem !important; overflow: hidden; }
+  .bottom-nav .nav-item, .mc-nav a {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding-inline: .12rem !important;
+    font-size: clamp(.58rem, 2.55vw, .72rem) !important;
+  }
+  .bottom-nav .nav-item span:last-child, .mc-nav a {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bottom-nav .nav-icon, .mc-nav i { font-size: clamp(1rem, 5vw, 1.25rem) !important; }
+
+  /* Home and landing page: avoid narrow two-column hero cards. */
+  .welcome-layout, .hero.welcome-hero, .hero-grid, .about-grid,
+  .feature-grid, .helpline-grid { grid-template-columns: 1fr !important; }
+  .welcome-hero__illustration, .welcome-advice-image {
+    width: min(150px, 42vw) !important;
+    margin-inline: auto;
+  }
+  .profile-panel, .profile-menu { width: min(100%, 24rem) !important; }
+  .auth-modal, .privacy-modal, .signout-overlay > *, .profile-panel {
+    max-width: calc(100vw - 1rem) !important;
+  }
+
+  /* Care, family, medicines, routines, contacts, and scanner panels. */
+  .action-grid, .control-cards, .family-grid, .medicines-list,
+  .routine-list, .contact-grid, .players-grid, .games-grid {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: none !important;
+    height: auto !important;
+  }
+  .game-card { min-height: 0 !important; padding: 1.25rem 1rem !important; }
+  .game-icon { width: 68px !important; height: 68px !important; line-height: 68px !important; font-size: 2.25rem !important; }
+  .contact-card, .routine-item, .mc-reminder { min-width: 0; }
+  .contact-card { flex-wrap: wrap; }
+  .contact-text, .routine-info, .medicine-info { min-width: 0; overflow-wrap: anywhere; }
+  .camera-capture, .scanner-section, .qr-section { width: 100% !important; }
+  #cameraPlayer, #cameraCapture, #scanner, #reader { width: 100% !important; height: auto !important; }
+
+  /* Interactive map controls should not cover the whole map on a phone. */
+  .map-section { overflow: visible !important; }
+  .map-container, #map { height: min(48svh, 360px) !important; min-height: 250px !important; }
+  .safety-overlay {
+    top: .5rem !important;
+    right: .5rem !important;
+    left: .5rem !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: .65rem !important;
+  }
+  .leaflet-control-container .leaflet-top { top: 5.25rem; }
+
+  /* Scale puzzle and board components to the viewport without breaking their logic. */
+  .game-container { width: 100% !important; margin-inline: auto !important; padding-inline: .5rem !important; }
+  .wordsearch-grid { width: 100% !important; min-width: 0 !important; gap: 2px !important; padding: .45rem !important; border-radius: 14px !important; }
+  .wordsearch-cell { min-width: 0; font-size: clamp(.58rem, 3.4vw, .9rem) !important; border-radius: 6px !important; }
+  .word-list { gap: .4rem !important; margin-top: .8rem !important; }
+  .word-item { padding: .4rem .65rem !important; font-size: .8rem; }
+  .grid-container { width: min(82vw, 320px) !important; height: min(82vw, 320px) !important; }
+  .pieces-grid { min-height: min(82vw, 320px) !important; }
+  .memory-board { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: .45rem !important; }
+  .bingo-board { gap: .3rem !important; }
+  .bingo-cell { min-width: 0; padding: .4rem .15rem !important; font-size: clamp(.65rem, 3.6vw, .9rem) !important; }
+
+  /* Fixed button stacks, cards, and long strings must remain reachable. */
+  .btn, .btn-primary, .btn-secondary, .btn-accent, .btn-warning,
+  .btn-success, .btn-danger, .add-btn, .fab-add { min-height: 44px; }
+  .mc-card, .medicine-details-card, .control-card, .contact-card { overflow-wrap: anywhere; }
+  .details-header, .modal-header, .sound-heading { flex-wrap: wrap; }
+}
+
+@media (max-width: 374px) {
+  .bottom-nav .nav-item span:last-child { display: none; }
+  .bottom-nav .nav-item { padding-block: .38rem !important; }
+  .bottom-nav .nav-icon { margin-bottom: 0 !important; }
+}
+
+/* Final phone layout safeguards.  These rules are deliberately last so they
+   can tame the older page-specific desktop styles without changing desktops. */
+@media (max-width: 767.98px) {
+  *, *::before, *::after { min-width: 0; }
+  img, picture, video, canvas { max-inline-size: 100%; }
+  img { object-fit: contain; }
+
+  /* Home: keep the account control in the header flow instead of letting its
+     absolute desktop position collide with the logo on narrow screens. */
+  .header > div[style*="position: relative"] {
+    display: grid !important;
+    grid-template-columns: minmax(2.5rem, 1fr) auto minmax(2.5rem, 1fr) !important;
+    align-items: start !important;
+    gap: .35rem !important;
+  }
+  .header > div[style*="position: relative"] > .logo { grid-column: 2; }
+  .header > div[style*="position: relative"] > .doctor-finder {
+    position: static !important;
+    grid-column: 1;
+    justify-self: start;
+  }
+  .header > div[style*="position: relative"] > .profile-container {
+    position: static !important;
+    right: auto !important;
+    grid-column: 3;
+    justify-self: end;
+    transform: none !important;
+  }
+  .profile-save-note { display: none !important; }
+  .profile-panel {
+    width: min(100vw, 24rem) !important;
+    max-width: 100vw !important;
+    padding: 1.25rem !important;
+  }
+
+  /* Routines: use a compact grid so added items and action buttons stay
+     readable instead of becoming a tall, misaligned column. */
+  .routine-item {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: .75rem !important;
+    padding: 1rem !important;
+    text-align: left !important;
+  }
+  .routine-icon { grid-column: 1; grid-row: 1 / span 2; width: 56px !important; height: 56px !important; font-size: 1.45rem !important; }
+  .routine-time { grid-column: 2; grid-row: 1; min-width: 0 !important; width: fit-content; font-size: 1rem !important; padding: .35rem .55rem !important; }
+  .routine-info { grid-column: 2 / 4; grid-row: 2; }
+  .routine-info h4 { font-size: 1.12rem !important; overflow-wrap: anywhere; }
+  .routine-info p { font-size: .92rem !important; overflow-wrap: anywhere; }
+  .btn-done { grid-column: 2; grid-row: 3; width: 100%; margin: 0 !important; padding: .75rem .8rem !important; }
+  .btn-delete { grid-column: 3; grid-row: 3; width: 46px !important; height: 46px !important; margin: 0 !important; }
+  .fab-container { right: .85rem !important; top: auto !important; bottom: calc(5.9rem + env(safe-area-inset-bottom)) !important; }
+  .fab-add { width: 58px !important; height: 58px !important; font-size: 1.55rem !important; }
+  .add-routine-modal { padding: .75rem !important; align-items: end !important; }
+  .add-routine-modal .modal-content { width: 100% !important; max-height: calc(100svh - 1.5rem) !important; padding: 1.35rem 1rem !important; border-radius: 22px !important; }
+  .modal-header { margin-bottom: 1.25rem !important; }
+  .modal-header h3 { font-size: 1.35rem !important; gap: .55rem !important; }
+  .form-group { margin-bottom: 1rem !important; }
+  .form-group input { padding: .85rem 1rem !important; border-radius: 14px !important; font-size: 1rem !important; }
+  .modal-buttons { flex-direction: column-reverse !important; gap: .65rem !important; }
+  .modal-buttons .btn-primary, .modal-buttons .btn-secondary { width: 100% !important; max-width: none !important; padding: .85rem 1rem !important; font-size: 1rem !important; }
+
+  /* Uploaded portraits and recognition photos retain a predictable shape. */
+  .face-card img, .image-preview img, img.pfp {
+    width: min(100%, 180px) !important;
+    height: auto !important;
+    aspect-ratio: 1;
+    object-fit: cover !important;
+  }
+  .image-preview { max-width: 100% !important; overflow: hidden; }
+}
+
+@media (max-width: 480px) {
+  .header > div[style*="position: relative"] > .logo {
+    font-size: clamp(1.15rem, 5vw, 1.45rem) !important;
+    white-space: nowrap;
+  }
+  .header > div[style*="position: relative"] > .doctor-finder { padding: .55rem !important; }
+  .header > div[style*="position: relative"] > .doctor-finder span { display: none; }
+  .profile-actions { gap: .3rem !important; }
+  .privacy-icon-button { width: 38px !important; height: 38px !important; font-size: 1rem !important; }
+  .profile-btn { width: 42px !important; height: 42px !important; }
+  .routine-item { grid-template-columns: auto minmax(0, 1fr) !important; }
+  .routine-info { grid-column: 1 / -1; grid-row: 3; }
+  .btn-done { grid-column: 1; grid-row: 4; }
+  .btn-delete { grid-column: 2; grid-row: 4; }
+}

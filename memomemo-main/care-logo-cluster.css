@@ -1,0 +1,9 @@
+/* One polished illustration per page, held in intentionally open space—not a logo strip. */
+.care-logo-cluster { position: relative; display: grid; place-items: center; width: min(158px, 40vw); aspect-ratio: 1; margin: 2.2rem auto 6.7rem; isolation: isolate; }
+.care-logo-cluster::before { content: ''; position: absolute; z-index: -2; inset: 12px; border-radius: 34px; background: linear-gradient(145deg, #dff4ff, #8cd3fa); box-shadow: 0 16px 34px rgba(30, 122, 180, .18); transform: rotate(-6deg); }
+.care-logo-cluster::after { content: ''; position: absolute; z-index: -1; inset: 1px; border: 1px solid rgba(255,255,255,.9); border-radius: 31px; background: linear-gradient(145deg, rgba(255,255,255,.78), rgba(220,244,255,.48)); backdrop-filter: blur(8px); }
+.care-logo-cluster img { width: 118px; height: 118px; object-fit: contain; filter: drop-shadow(0 13px 12px rgba(21, 108, 164, .18)); transition: transform .32s cubic-bezier(.2,.8,.2,1), filter .32s ease; }
+.care-logo-cluster:hover img { transform: translateY(-7px) rotate(2deg) scale(1.04); filter: drop-shadow(0 18px 16px rgba(21, 108, 164, .24)); }
+.care-logo-cluster[data-illustration="pharmacy"]::before, .care-logo-cluster[data-illustration="medicine"]::before { background: linear-gradient(145deg, #d7f3ff, #9bd4f6); }.care-logo-cluster[data-illustration="consultation"]::before { background: linear-gradient(145deg, #e7f5ff, #aed8f3); }.care-logo-cluster[data-illustration="cane-support"]::before { background: linear-gradient(145deg, #e5f7ff, #a8d9ee); }
+@media (max-width: 600px) { .care-logo-cluster { width: 116px; margin-top: 1.4rem; margin-bottom: 5.9rem; }.care-logo-cluster::before { border-radius: 27px; }.care-logo-cluster::after { border-radius: 24px; }.care-logo-cluster img { width: 86px; height: 86px; } }
+@media (prefers-reduced-motion: reduce) { .care-logo-cluster img { transition: none; } }

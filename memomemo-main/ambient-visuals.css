@@ -1,0 +1,24 @@
+/* Page-specific decorative backgrounds: lightweight, responsive, and non-interactive. */
+html{min-height:100%;}
+body{isolation:isolate;}
+body::before,body::after{pointer-events:none;position:fixed;z-index:-1;content:"";filter:blur(.1px);}
+body::before{width:25rem;height:25rem;border-radius:50%;right:-10rem;top:18%;opacity:.45;background:radial-gradient(circle at 35% 30%,#fff 0 7%,#dceee5 8% 38%,#89b59d 39% 100%);box-shadow:inset -26px -24px 40px #3d6f5738,0 25px 50px #315e4c20;}
+body::after{width:16rem;height:16rem;border-radius:42% 58% 62% 38%;left:-7rem;bottom:8%;opacity:.25;background:linear-gradient(145deg,#f5d7ac,#d3e9dc);transform:rotate(24deg);}
+html[data-memocare-page="home"] body::before{background:radial-gradient(circle at 32% 28%,#fff 0 7%,#cce6da 8% 38%,#78ad95 39% 100%)}
+html[data-memocare-page="routine"] body::before{background:radial-gradient(circle at 32% 28%,#fff 0 7%,#dbeafe 8% 38%,#89aeea 39% 100%)}
+html[data-memocare-page="routine"] body::after{background:linear-gradient(145deg,#e8f5ee,#aed8c2)}
+html[data-memocare-page="games"] body::before{background:radial-gradient(circle at 32% 28%,#fff 0 7%,#eee1fb 8% 38%,#b498df 39% 100%)}
+html[data-memocare-page="games"] body::after{background:linear-gradient(145deg,#fde6b7,#e9cdf4)}
+html[data-memocare-page="caregiver"] body::before{background:radial-gradient(circle at 32% 28%,#fff 0 7%,#d9edf0 8% 38%,#83b8bf 39% 100%)}
+html[data-memocare-page="caregiver"] body::after{background:linear-gradient(145deg,#d7f1e5,#b7dce2)}
+html[data-memocare-page="family"] body::before,html[data-memocare-page="contacts"] body::before{background:radial-gradient(circle at 32% 28%,#fff 0 7%,#fde2d8 8% 38%,#e4a18e 39% 100%)}
+html[data-memocare-page="family"] body::after,html[data-memocare-page="contacts"] body::after{background:linear-gradient(145deg,#ffe6c2,#f3cad2)}
+html[data-memocare-page="meds"] body::before,html[data-memocare-page="medicine"] body::before{background:radial-gradient(circle at 32% 28%,#fff 0 7%,#fce8c9 8% 38%,#dfb36a 39% 100%)}
+html[data-memocare-page="meds"] body::after,html[data-memocare-page="medicine"] body::after{background:linear-gradient(145deg,#fff2cf,#d8ebc1)}
+html[data-memocare-page="calendar"] body::before,html[data-memocare-page="alarms"] body::before{background:radial-gradient(circle at 32% 28%,#fff 0 7%,#dce8fb 8% 38%,#96b1df 39% 100%)}
+html[data-memocare-page="sounds"] body::before{background:radial-gradient(circle at 32% 28%,#fff 0 7%,#eadff8 8% 38%,#b39bdb 39% 100%)}
+html[data-memocare-page="index"] body::before{background:radial-gradient(circle at 32% 28%,#fff 0 7%,#dbeee1 8% 38%,#7ca98d 39% 100%)}
+.feature-card,.game-card,.routine-item,.contact-card,.medicine-card,.mc-card,.control-card{position:relative;overflow:hidden;}
+.feature-card::after,.game-card::after,.routine-item::after,.contact-card::after,.medicine-card::after,.mc-card::after,.control-card::after{content:"✦";position:absolute;right:18px;bottom:12px;font-size:1.15rem;color:#78a58d;opacity:.16;pointer-events:none;text-shadow:2px 3px 5px #315e4c26;}
+.game-card::after{content:"✹";color:#936fc2}.medicine-card::after{content:"✚";color:#d2954c}.contact-card::after{content:"♥";color:#d98d82}.routine-item::after{content:"●";color:#6ca98b}
+@media(max-width:700px){body::before{width:17rem;height:17rem;right:-8rem;top:25%;opacity:.28}body::after{width:11rem;height:11rem;left:-5rem;bottom:15%;opacity:.17}}
